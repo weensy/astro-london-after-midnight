@@ -1,0 +1,74 @@
+---
+import '../styles/normalize.css';
+import '../styles/css/screen.css';
+import SEO from '../components/SEO.astro';
+import { SITE } from '../config/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+}
+
+const { title, description, image } = Astro.props;
+const normalizePath = (path: string) => (path.endsWith('/') ? path : `${path}/`);
+const currentPath = normalizePath(Astro.url.pathname);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <SEO title={title} description={description} image={image} />
+  </head>
+  <body>
+    <div class="site-wrapper">
+      <header class="site-head">
+        <div class="site-head-container">
+          <button class="nav-burger" type="button" aria-expanded="false" aria-controls="site-navigation">
+            <span class="hamburger hamburger--collapse" aria-hidden="true">
+              <span class="hamburger-box"><span class="hamburger-inner"></span></span>
+            </span>
+          </button>
+          <nav id="site-navigation" class="site-head-left" aria-label="Primary navigation">
+            <ul class="nav">
+              {SITE.nav.map((item) => (
+                <li class={`${currentPath === normalizePath(item.href) ? 'nav-current ' : ''}nav-${item.label.toLowerCase()}`}>
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div class="site-head-center">
+            <a class="site-head-logo" href="/">{SITE.title}</a>
+          </div>
+          <div class="site-head-right">
+            <div class="social-links">
+              {SITE.socials.map((item) => (
+                <a href={item.href} title={item.label} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}>
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </header>
+      <main id="site-main" class="site-main">
+        <div id="swup" class="transition-fade">
+          <slot />
+        </div>
+      </main>
+      <footer class="site-foot">
+        &copy; {new Date().getFullYear()} <a href="/">{SITE.title}</a> &mdash; Built with{' '}
+        <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>
+      </footer>
+    </div>
+    <script is:inline>
+      const wrapper = document.querySelector('.site-wrapper');
+      const button = document.querySelector('.nav-burger');
+      button?.addEventListener('click', () => {
+        const open = wrapper?.classList.toggle('site-head-open');
+        button.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    </script>
+  </body>
+</html>

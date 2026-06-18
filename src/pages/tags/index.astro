@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllTags, slugifyTag } from '../../utils/content';
+
+const posts = await getCollection('blog');
+const tags = getAllTags(posts);
+---
+
+<BaseLayout title="Tags">
+  <header class="tag-page-head">
+    <h1 class="page-head-title">Tags({tags.length})</h1>
+  </header>
+  <div class="tag-container">
+    {tags.map((tag) => (
+      <a style="text-decoration:none" href={`/tags/${slugifyTag(tag)}/`}>
+        <div class="tag-item">#{tag}</div>
+      </a>
+    ))}
+  </div>
+</BaseLayout>

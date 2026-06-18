@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { SITE } from '../config/site';
+import { sortPosts } from '../utils/content';
+
+const posts = sortPosts(await getCollection('blog'));
+---
+
+<BaseLayout title="Posts" description={SITE.description}>
+  <header class="page-head">
+    <h2 class="page-head-title">{SITE.description}</h2>
+  </header>
+  <div class="post-feed">
+    {posts.map((post, index) => <PostCard post={post} count={index + 1} />)}
+  </div>
+</BaseLayout>

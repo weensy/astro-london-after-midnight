@@ -1,0 +1,26 @@
+{
+  "name": "astro-london-after-midnight",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "London After Midnight migrated from Gatsby to Astro",
+  "author": "weensykim <hello@weensy.co> (https://weensy.co)",
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^6.0.3",
+    "@astrojs/rss": "^4.0.18",
+    "@astrojs/sitemap": "^3.7.3",
+    "astro": "^6.4.7",
+    "marked": "^18.0.5",
+    "sharp": "^0.34.3"
+  }
+}

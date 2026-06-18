@@ -1,0 +1,19 @@
+---
+import { slugifyTag } from '../utils/content';
+
+interface Props {
+  tags?: string[];
+}
+
+const { tags = [] } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <div class="post-card-tags">
+    {tags.map((tag) => (
+      <span>
+        <a class="post-card-tag-link" href={`/tags/${slugifyTag(tag)}/`}>#{tag}</a>{' '}
+      </span>
+    ))}
+  </div>
+)}

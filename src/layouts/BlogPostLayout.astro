@@ -1,0 +1,40 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import type { CollectionEntry } from 'astro:content';
+import { formatDisplayDate, getPostSlug } from '../utils/content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const image = post.data.thumbnail?.src;
+const slug = getPostSlug(post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} image={image}>
+  <article class={`post-content ${post.data.thumbnail ? 'with-image' : 'no-image'}`}>
+    <header class="post-content-header">
+      <h1 class="post-content-title">{post.data.title}</h1>
+    </header>
+
+    {post.data.description && <p class="post-content-excerpt">{post.data.description}</p>}
+
+    {post.data.thumbnail && (
+      <div class="post-content-image">
+        <img class="kg-image" src={post.data.thumbnail.src} width={post.data.thumbnail.width} height={post.data.thumbnail.height} alt={post.data.title} />
+      </div>
+    )}
+
+    <div class="post-content-footer">
+      <time datetime={post.data.date.toISOString()}>{formatDisplayDate(post.data.date)}</time>
+      {post.data.tags && post.data.tags.length > 0 && (
+        <span> · {post.data.tags.join(', ')}</span>
+      )}
+    </div>
+
+    <div class="post-content-body">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

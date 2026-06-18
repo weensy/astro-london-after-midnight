@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { slugifyTag, sortPosts } from '../../utils/content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  const tags = [...new Set(posts.flatMap((post) => post.data.tags ?? []))];
+  return tags.map((tag) => ({
+    params: { tag: slugifyTag(tag) },
+    props: {
+      tag,
+      posts: sortPosts(posts.filter((post) => (post.data.tags ?? []).includes(tag))),
+    },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout title={`#${tag}`}>
+  <header class="tag-page-head">
+    <h1 class="page-head-title">#{tag}({posts.length})</h1>
+  </header>
+  <div class="post-feed">
+    {posts.map((post, index) => <PostCard post={post} count={index + 1} />)}
+  </div>
+</BaseLayout>

@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Tags from './Tags.astro';
+import { extractExcerpt, formatDisplayDate, getPostSlug } from '../utils/content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  count: number;
+}
+
+const { post, count } = Astro.props;
+const slug = getPostSlug(post);
+const thumbnail = post.data.thumbnail;
+const excerpt = post.data.description || extractExcerpt(post.body);
+const title = post.data.title || slug;
+const postClass = count % 3 === 0 ? 'post-card-large' : '';
+const bgStyle = thumbnail ? `background-image: url(${thumbnail.src});` : undefined;
+---
+
+<article class={`post-card ${postClass} ${thumbnail ? 'with-image' : 'no-image'}`} style={bgStyle}>
+  {thumbnail ? (
+    <a href={`/${slug}/`} class="post-card-link">
+      <div class="post-card-content">
+        <h2 class="post-card-title">{title}</h2>
+      </div>
+    </a>
+  ) : (
+    <div class="post-card-content">
+      <div>
+        <Tags tags={post.data.tags} />
+      </div>
+      <div>
+        <a href={`/${slug}/`} class="post-card-link">
+          <h2 class="post-card-title">{title}</h2>
+        </a>
+      </div>
+      <div class="post-card-date">{formatDisplayDate(post.data.date)}</div>
+      <div class="post-card-body">{excerpt}</div>
+      <div>
+        <a href={`/${slug}/`} class="post-card-link post-card-readmore">Read more</a>
+      </div>
+    </div>
+  )}
+</article>
