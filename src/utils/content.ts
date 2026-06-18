@@ -19,7 +19,7 @@ export function slugifyTag(tag: string): string {
     .replace(/-+/g, '-');
 }
 
-export function extractExcerpt(body: string): string {
+export function extractExcerpt(body: string, maxLength = 180): string {
   const withoutCode = body.replace(/```[\s\S]*?```/g, ' ');
   const withoutImages = withoutCode.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ');
   const withoutLinks = withoutImages.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
@@ -28,7 +28,13 @@ export function extractExcerpt(body: string): string {
     .replace(/[#*_`~>-]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  return withoutMarkdown.slice(0, 180).trim();
+
+  if (withoutMarkdown.length <= maxLength) {
+    return withoutMarkdown;
+  }
+
+  const pruned = withoutMarkdown.slice(0, maxLength + 1).replace(/\s+\S*$/, '').trim();
+  return `${pruned || withoutMarkdown.slice(0, maxLength).trim()}…`;
 }
 
 export function formatDisplayDate(date: Date): string {
